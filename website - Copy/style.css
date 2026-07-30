@@ -1,0 +1,1033 @@
+/* Lenis Smooth Scroll Core Styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--color-accent); }
+a:hover { color: var(--color-accent-700); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-neutral-200); }
+::-webkit-scrollbar-thumb { background: var(--color-neutral-500); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+.magnetic-cursor {
+  border-radius: 50% !important;
+}
+
+/* Continuous Marquee Ticker Pure CSS Animation */
+@keyframes continuousMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track-animated {
+  display: flex !important;
+  width: max-content !important;
+  will-change: transform !important;
+  padding: 11px 0;
+  animation: continuousMarquee 16s linear infinite !important;
+}
+
+.marquee-track-sync-2 {
+  display: flex !important;
+  width: max-content !important;
+  will-change: transform !important;
+  padding: 9px 0;
+  animation: continuousMarquee 28s linear infinite !important;
+}
+
+/* Ambient Mouse Radial Spotlight Glow */
+.mouse-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(650px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 75%);
+  transition: opacity 0.4s ease;
+  will-change: background;
+}
+
+/* Tactile Grain / Noise Texture Overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism Navigation Enhancements */
+[data-nav-links] {
+  border-radius: 9999px !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, backdrop-filter 0.4s ease !important;
+}
+
+[data-theme="dark"] [data-nav-links] {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Hero Section Interactive Words */
+[data-hero-word] {
+  perspective: 1000px;
+}
+
+[data-hero-word] > div {
+  transition: transform 0.4s var(--ease-out), letter-spacing 0.4s ease, color 0.4s ease, text-shadow 0.4s ease;
+  will-change: transform, letter-spacing;
+}
+
+[data-hero-word]:hover > div {
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+/* 3D Tile / Card Hover Lift & Glow */
+[data-tile] {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+[data-tile]:hover {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Continuous Gradient Angle Property & Keyframes */
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderSpin {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+/* 4x2 Work Grid Container & Cards */
+.work-grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2.4vw, 32px);
+  padding: clamp(24px, 3.5vw, 48px) clamp(16px, 4vw, 56px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .work-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .work-grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.work-card-glow {
+  position: relative;
+  border-radius: 20px;
+  background: #141212;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Continuous Travelling Gradient Border Beam */
+.work-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from var(--gradient-angle, 0deg),
+    #ec3013,
+    #ff9800,
+    #ab47bc,
+    #29b6f6,
+    #66bb6a,
+    #ec3013
+  );
+  animation: borderSpin 4.5s linear infinite;
+  z-index: 0;
+  opacity: 0.85;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.work-card-glow::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 18px;
+  background: #141212;
+  z-index: 1;
+}
+
+.work-card-glow:hover {
+  transform: perspective(1000px) translateY(-8px) scale(1.025);
+  box-shadow: 0 28px 60px rgba(236, 48, 19, 0.28);
+}
+
+.work-card-glow:hover::before {
+  opacity: 1;
+  filter: brightness(1.35) drop-shadow(0 0 12px rgba(236, 48, 19, 0.6));
+}
+
+.work-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.work-card-figure {
+  margin: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1e1b1b;
+}
+
+.work-card-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card-glow:hover .work-card-figure img {
+  transform: scale(1.08);
+}
+
+.work-card-title-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: #fff;
+  font: 800 10px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  z-index: 3;
+}
+
+.work-card-action-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-accent);
+  color: #fff;
+  font: 800 10px/1 var(--font-heading);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 13px 16px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 4;
+}
+
+.work-card-glow:hover .work-card-action-bar {
+  transform: translateY(0);
+}
+
+/* Process Card Premium Styles */
+.process-card-glow {
+  position: relative;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: clamp(18px, 2.5vw, 28px);
+  transition: transform 0.4s var(--ease-out), border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.process-card-glow:hover,
+.process-card-glow.is-active {
+  border-color: var(--color-accent) !important;
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg)) !important;
+  box-shadow: 0 20px 45px rgba(236, 48, 19, 0.22), inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent) !important;
+  transform: translateX(8px);
+}
+
+.process-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(236, 48, 19, 0.15);
+  border: 1px solid rgba(236, 48, 19, 0.35);
+  border-radius: 9999px;
+  font: 800 10px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.process-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font: 600 10px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+/* GlowCard Reactive Spotlight Effect Styles */
+[data-glow] {
+  --base: 220;
+  --spread: 200;
+  --radius: 16;
+  --border: 2;
+  --backdrop: rgba(255, 255, 255, 0.04);
+  --backup-border: rgba(255, 255, 255, 0.15);
+  --size: 220;
+  --outer: 1;
+  --border-size: calc(var(--border, 2) * 1px);
+  --spotlight-size: calc(var(--size, 200) * 1px);
+  --hue: calc(var(--base) + (var(--xp, 0) * var(--spread, 0)));
+
+  background-image: radial-gradient(
+    var(--spotlight-size) var(--spotlight-size) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(var(--hue, 210) 100% 65% / 0.16), transparent
+  );
+  background-color: var(--backdrop, transparent);
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-position: 50% 50%;
+  background-attachment: fixed;
+  border: var(--border-size) solid var(--backup-border);
+  position: relative;
+  border-radius: calc(var(--radius) * 1px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Unique Brand Cards Master Styles */
+.brand-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  padding-top: 10px;
+}
+
+.brand-card-custom {
+  position: relative;
+  border-radius: 18px;
+  padding: clamp(24px, 3vw, 36px) 22px;
+  background: #141212;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  min-height: 140px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.brand-card-title {
+  font: 800 clamp(22px, 2.4vw, 34px) / 1 var(--font-heading);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  z-index: 2;
+  position: relative;
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.brand-card-sub {
+  font: 600 10px / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 10px;
+  opacity: 0.65;
+  z-index: 2;
+  position: relative;
+  transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+.brand-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font: 800 9px / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 16px;
+  width: fit-content;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 2;
+}
+
+.brand-card-custom:hover .brand-card-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 1. LEGO Card */
+.brand-card-lego:hover {
+  background: #E3000B !important;
+  border-color: #FFD500 !important;
+  box-shadow: 0 20px 40px rgba(227, 0, 11, 0.45), inset 0 0 0 2px #FFD500 !important;
+  transform: perspective(1000px) translateY(-8px) rotateX(4deg) rotateY(-4deg) !important;
+}
+.brand-card-lego::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #FFD500 24%, transparent 26%);
+  background-size: 24px 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+.brand-card-lego:hover::before {
+  opacity: 0.22;
+}
+.brand-card-lego:hover .brand-card-title {
+  color: #FFD500;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.brand-card-lego:hover .brand-card-sub {
+  color: #FFF;
+  opacity: 0.95;
+}
+.brand-card-lego .brand-card-tag {
+  background: #FFD500;
+  color: #E3000B;
+}
+
+/* 2. AMAZON FAMILY Card */
+.brand-card-amazon:hover {
+  background: #131921 !important;
+  border-color: #FF9900 !important;
+  box-shadow: 0 20px 45px rgba(255, 153, 0, 0.3) !important;
+  transform: translateY(-8px) scale(1.02) !important;
+}
+.brand-card-amazon::after {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  left: 20px;
+  width: 80px;
+  height: 18px;
+  border-bottom: 3px solid #FF9900;
+  border-radius: 0 0 50% 50%;
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 1;
+}
+.brand-card-amazon:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.brand-card-amazon:hover .brand-card-title {
+  color: #FF9900;
+}
+.brand-card-amazon .brand-card-tag {
+  background: rgba(255, 153, 0, 0.2);
+  color: #FF9900;
+  border: 1px solid rgba(255, 153, 0, 0.4);
+}
+
+/* 3. BLINKIT Card */
+.brand-card-blinkit:hover {
+  background: #F7C600 !important;
+  border-color: #0C3B2E !important;
+  box-shadow: 0 20px 45px rgba(247, 198, 0, 0.45) !important;
+  transform: translateY(-8px) scale(1.025) !important;
+}
+.brand-card-blinkit:hover .brand-card-title {
+  color: #0C3B2E;
+}
+.brand-card-blinkit:hover .brand-card-sub {
+  color: #0C3B2E;
+  opacity: 0.85;
+}
+.brand-card-blinkit .brand-card-tag {
+  background: #0C3B2E;
+  color: #F7C600;
+}
+
+/* 4. HOLLYLAND Card */
+@keyframes audioEqualizer {
+  0%, 100% { height: 6px; }
+  50% { height: 22px; }
+}
+.brand-card-hollyland:hover {
+  background: #081b29 !important;
+  border-color: #00D2FF !important;
+  box-shadow: 0 20px 45px rgba(0, 210, 255, 0.35) !important;
+  transform: translateY(-8px) !important;
+}
+.brand-card-hollyland-bars {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+.brand-card-hollyland-bars span {
+  width: 4px;
+  background: #00D2FF;
+  border-radius: 2px;
+  animation: audioEqualizer 0.8s ease-in-out infinite;
+}
+.brand-card-hollyland-bars span:nth-child(2) { animation-delay: 0.2s; }
+.brand-card-hollyland-bars span:nth-child(3) { animation-delay: 0.4s; }
+.brand-card-hollyland:hover .brand-card-hollyland-bars {
+  opacity: 1;
+}
+.brand-card-hollyland:hover .brand-card-title {
+  color: #00D2FF;
+}
+.brand-card-hollyland .brand-card-tag {
+  background: rgba(0, 210, 255, 0.2);
+  color: #00D2FF;
+  border: 1px solid rgba(0, 210, 255, 0.4);
+}
+
+/* 5. CARESMITH Card */
+@keyframes pulseAura {
+  0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4); }
+  70% { box-shadow: 0 0 0 18px rgba(0, 242, 254, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+}
+.brand-card-caresmith:hover {
+  background: #0a2540 !important;
+  border-color: #00F2FE !important;
+  animation: pulseAura 1.8s infinite;
+  transform: translateY(-8px) !important;
+}
+.brand-card-caresmith:hover .brand-card-title {
+  color: #00F2FE;
+}
+.brand-card-caresmith .brand-card-tag {
+  background: rgba(0, 242, 254, 0.2);
+  color: #00F2FE;
+  border: 1px solid rgba(0, 242, 254, 0.4);
+}
+
+/* 6. SOULED STORE Card */
+.brand-card-souled:hover {
+  background: #FF2E4C !important;
+  border-color: #FFD200 !important;
+  box-shadow: 6px 6px 0px #FFD200, 12px 12px 0px rgba(255, 46, 76, 0.6) !important;
+  transform: translateY(-6px) translateX(-6px) !important;
+}
+.brand-card-souled:hover .brand-card-title {
+  color: #FFD200;
+}
+.brand-card-souled .brand-card-tag {
+  background: #FFD200;
+  color: #FF2E4C;
+}
+
+/* 7. FAST&UP Card */
+.brand-card-fastup:hover {
+  background: #042e1d !important;
+  border-color: #00FF87 !important;
+  box-shadow: 0 20px 45px rgba(0, 255, 135, 0.35) !important;
+  transform: translateY(-8px) !important;
+}
+.brand-card-fastup:hover .brand-card-title {
+  color: #00FF87;
+}
+.brand-card-fastup .brand-card-tag {
+  background: rgba(0, 255, 135, 0.2);
+  color: #00FF87;
+  border: 1px solid rgba(0, 255, 135, 0.4);
+}
+
+/* 8. GHAR SOAPS Card */
+.brand-card-ghar:hover {
+  background: linear-gradient(135deg, #2b220d, #423617) !important;
+  border-color: #E5C158 !important;
+  box-shadow: 0 20px 45px rgba(229, 193, 88, 0.3) !important;
+  transform: translateY(-8px) !important;
+}
+.brand-card-ghar:hover .brand-card-title {
+  color: #E5C158;
+}
+.brand-card-ghar .brand-card-tag {
+  background: rgba(229, 193, 88, 0.2);
+  color: #E5C158;
+  border: 1px solid rgba(229, 193, 88, 0.4);
+}
+
+/* 9. DAMENSCH Card */
+.brand-card-damensch:hover {
+  background: #1e2229 !important;
+  border-color: #E0E0E0 !important;
+  box-shadow: 0 20px 45px rgba(224, 224, 224, 0.25) !important;
+  transform: translateY(-8px) !important;
+}
+.brand-card-damensch:hover .brand-card-title {
+  color: #FFFFFF;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+.brand-card-damensch .brand-card-tag {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Contact Section Glassmorphic Theme Cards */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  margin-top: clamp(32px, 4vw, 60px);
+}
+
+.contact-card-custom {
+  position: relative;
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 2.4vw, 30px);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 160px;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.contact-card-custom:hover {
+  transform: perspective(1000px) translateY(-8px) scale(1.025);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Mail Card Specific Theme */
+.contact-card-mail:hover {
+  background: rgba(18, 14, 28, 0.85) !important;
+  border-color: #ab47bc !important;
+  box-shadow: 0 24px 50px rgba(171, 71, 188, 0.4) !important;
+}
+
+/* Phone Card Specific Theme */
+.contact-card-phone:hover {
+  background: rgba(8, 30, 20, 0.85) !important;
+  border-color: #00FF87 !important;
+  box-shadow: 0 24px 50px rgba(0, 255, 135, 0.4) !important;
+}
+
+/* Instagram Card Specific Theme */
+.contact-card-instagram:hover {
+  background: linear-gradient(135deg, rgba(240, 148, 51, 0.35), rgba(230, 104, 60, 0.35), rgba(220, 39, 67, 0.35), rgba(188, 24, 136, 0.35)) !important;
+  border-color: #e6683c !important;
+  box-shadow: 0 24px 50px rgba(220, 39, 67, 0.45) !important;
+}
+
+.contact-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font: 800 10px / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: fit-content;
+  margin-top: 14px;
+}
+
+[data-glow]::before,
+[data-glow]::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: calc(var(--border-size) * -1);
+  border: var(--border-size) solid transparent;
+  border-radius: calc(var(--radius) * 1px);
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  mask-clip: padding-box, border-box;
+  -webkit-mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+  -webkit-mask-composite: destination-in;
+}
+
+[data-glow]::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(var(--hue, 210) 100% 65% / 1), transparent 100%
+  );
+  filter: brightness(2);
+}
+
+[data-glow]::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(0 100% 100% / 0.85), transparent 100%
+  );
+}
+
+/* Manifesto Section Signature Text Mask Hover */
+[data-mask-type] {
+  transition: filter 0.45s ease, transform 0.45s var(--ease-out);
+  will-change: filter, transform, background-position;
+}
+
+[data-mask-type]:hover {
+  filter: grayscale(0.2) contrast(1.35) brightness(1.25) !important;
+  transform: scale(1.015);
+}
+
+/* Bento Stat Cards Hover Highlights */
+#reach [data-reveal] {
+  transition: opacity 0.8s var(--ease-out), transform 0.4s var(--ease-out), border-color 0.4s ease, background-color 0.4s ease;
+}
+
+#reach [data-reveal]:hover {
+  border-color: var(--color-accent) !important;
+  background: color-mix(in srgb, var(--color-accent) 4%, transparent);
+}
+
+/* Increased 40px Cursor Circle Styling */
+.magnetic-cursor {
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.35s ease, opacity 0.28s ease !important;
+}
+
+/* Keyframes */
+@keyframes riseIn { from { transform: translateY(112%); } to { transform: translateY(0); } }
+@keyframes wipeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@keyframes tick { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes loadMark { from { transform: translateY(120%); } to { transform: translateY(0); } }
+@keyframes loadRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes wordCycle { 0% { transform: translateY(112%); } 24%, 68% { transform: translateY(0); } 100% { transform: translateY(-112%); } }
+@keyframes letterPulse { 0%, 100% { opacity: .25; transform: translateY(0); } 45% { opacity: 1; transform: translateY(-3px); } }
+@keyframes scanBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+@keyframes stageIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes stageOut { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes streakSweep { 0% { opacity: 0; transform: translateX(-60%) skewX(-14deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(160%) skewX(-14deg); } }
+@keyframes loadOut { to { transform: translateY(-101%); } }
+@keyframes loadGoneKF { to { visibility: hidden; pointer-events: none; } }
+@keyframes shineSweep { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(240%) skewX(-18deg); } }
+@keyframes ripple { from { transform: translate(-50%,-50%) scale(0); opacity: .45; } to { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+
+:root {
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-io: cubic-bezier(.65,0,.35,1);
+}
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+#contact :focus-visible, #work :focus-visible, #manifesto :focus-visible { outline-color: #fff; }
+
+img[data-fade] { opacity: 0; transition: opacity .9s var(--ease-out); }
+img[data-fade="in"] { opacity: 1; }
+
+/* Increased 40px Cursor Circle Styling */
+.magnetic-cursor {
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.35s ease, opacity 0.28s ease !important;
+}
+
+/* Manifesto Redesign Styling */
+.manifesto-word {
+  display: inline-block;
+  position: relative;
+  font: 800 clamp(42px, min(12.5vw, 14.5vh), 210px) / 0.86 var(--font-heading);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #f3f2f2;
+  cursor: default;
+  transition: transform 0.45s var(--ease-out), color 0.45s ease, text-shadow 0.45s ease, -webkit-text-stroke 0.45s ease;
+  will-change: transform, color, text-shadow;
+}
+
+.manifesto-word:hover {
+  transform: scale(1.03) translateX(10px);
+  color: var(--color-accent);
+  text-shadow: 0 0 50px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+/* Futuristic Cyber HUD Rail Navigation Dock */
+[data-rail] {
+  position: fixed !important;
+  right: clamp(12px, 2.2vw, 28px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 85 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out) !important;
+  pointer-events: none;
+}
+
+[data-rail-item] {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  color: #f3f2f2 !important;
+  padding: 4px 6px !important;
+  border-radius: 9999px !important;
+  pointer-events: auto !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-rail-item]:hover {
+  transform: translateX(-4px) !important;
+}
+
+[data-rail-num] {
+  font: 700 9px/1 'IBM Plex Mono', monospace !important;
+  letter-spacing: 0.1em !important;
+  color: var(--color-accent) !important;
+  opacity: 0.55;
+  transition: opacity 0.3s ease !important;
+}
+
+[data-rail-item]:hover [data-rail-num],
+[data-rail-item]._active [data-rail-num] {
+  opacity: 1 !important;
+}
+
+[data-rail-label] {
+  font: 700 10px/1 'IBM Plex Mono', monospace !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+  opacity: 0;
+  transform: translateX(10px);
+  white-space: nowrap !important;
+  padding: 6px 12px !important;
+  background: linear-gradient(135deg, #ec3013, #ff6b00) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 6px 20px rgba(236, 48, 19, 0.45) !important;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none;
+}
+
+[data-rail-item]:hover [data-rail-label],
+[data-rail-item]._active [data-rail-label] {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+[data-rail-tick] {
+  display: block !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.35) !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 0 0 0 rgba(236, 48, 19, 0) !important;
+  transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease !important;
+}
+
+[data-rail-item]:hover [data-rail-tick] {
+  background: #ff7a00 !important;
+  border-color: #ffffff !important;
+  transform: scale(1.4) !important;
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.8) !important;
+}
+
+[data-rail-item]._active [data-rail-tick] {
+  background: var(--color-accent) !important;
+  border-color: #ffffff !important;
+  transform: scale(1.55) !important;
+  box-shadow: 0 0 16px rgba(236, 48, 19, 1), 0 0 30px rgba(236, 48, 19, 0.6) !important;
+  animation: pulseNode 1.8s ease-in-out infinite !important;
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(236, 48, 19, 1), 0 0 30px rgba(236, 48, 19, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(256, 78, 39, 1), 0 0 45px rgba(236, 48, 19, 0.9);
+  }
+}
+
+.manifesto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 9999px;
+  font: 600 11px/1 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(243, 242, 242, 0.85);
+  transition: transform 0.35s var(--ease-out), background 0.35s ease, border-color 0.35s ease;
+}
+
+.manifesto-badge:hover {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ── Magnetic Scatter Headline Effect ── */
+.magnetic-headline {
+  cursor: default;
+  position: relative;
+}
+
+.mag-letter {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, color 0.2s ease;
+  will-change: transform, opacity;
+  position: relative;
+}
+
+.magnetic-headline:hover .mag-letter {
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.5), 0 0 60px rgba(236, 48, 19, 0.4);
+}
+
+.magnetic-headline--accent:hover .mag-letter {
+  text-shadow: 0 0 40px rgba(236, 48, 19, 0.8), 0 0 80px rgba(255, 107, 0, 0.6);
+}
+
+/* ── Perspective Tilt Portrait Card ── */
+.hero-tilt-wrap {
+  cursor: default;
+}
+
+.hero-tilt-inner {
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+.hero-portrait-container {
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.75), 0 0 50px rgba(236, 48, 19, 0.25);
+}
+
+/* Audio Equalizer Bar Animation */
+.eq-bar {
+  display: inline-block;
+  width: 3px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.eq-1 { height: 6px; animation: eqBar 0.55s ease-in-out infinite alternate; }
+.eq-2 { height: 12px; animation: eqBar 0.75s ease-in-out 0.15s infinite alternate; }
+.eq-3 { height: 8px; animation: eqBar 0.45s ease-in-out 0.3s infinite alternate; }
+.eq-4 { height: 14px; animation: eqBar 0.65s ease-in-out 0.1s infinite alternate; }
+
+@keyframes eqBar {
+  0% { height: 4px; opacity: 0.6; }
+  100% { height: 14px; opacity: 1; }
+}
+
+@keyframes pulseRec {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; }
+  [data-loader] { display: none !important; }
+  img[data-fade] { opacity: 1; }
+  .mouse-spotlight, .noise-overlay { display: none !important; }
+}
